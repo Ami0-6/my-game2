@@ -168,18 +168,38 @@ if valid(n):
 else:
    print("invalid mobile number")
 
-# question 18
-def book_tickets(candidatename,*tickets,**extradetails):
-    total=0
-    for price in tickets:
-        total+=price
-    print(candidatename)
-    print(f"your total ticket price {total}")
-    print("overall details")
-    for key,value in extradetails.items():
-        print(f"{key} : {value}")
-    print(total)
-book_tickets("jas",100,23,45,66,vip="true")
+
+#question 18
+def summarize_scores(subject_name,passing_thereshold=50,*indiviual_score,**bonus_penalty_points):
+    index=0
+    scores=list(indiviual_score)
+    while index<len(scores):
+        adjustment_key=f"index_{index}"
+        if adjustment_key in bonus_penalty_points:
+            scores[index]+=bonus_penalty_points[adjustment_key]
+        index+=1
+        if len(scores)>0:
+            average=sum(scores)//len(scores)
+    passing_count=0
+    for score in scores:
+        if score>=passing_thereshold:
+            passing_count+=1
+    summary={"subject":subject_name,"passing_count":passing_count,"class_average":average}
+    return summary
+print(summarize_scores("physics",50,12,33,41,34,index_0=2,index_3=1))
+
+
+
+        
+            
+
+        
+
+
+
+    
+      
+
 
 
 
