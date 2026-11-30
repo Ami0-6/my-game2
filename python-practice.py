@@ -1,23 +1,23 @@
- #question1
+#  question1
 name=input("enter your name")
 age=int(input("enter your age"))
 height=int(input("enter your height"))
 print(f"your name is {name} you are {age} year's old and your height is {height}")
 
-#  question2
+#   question2
 number1=int(input("enter a number"))
 number2=int(input("enter another number"))
 sum=number1+number2
 print(sum)
 
-#  question3
+#   question3
 number=int(input("enter a number"))
 if number%2==0:
      print(f"{number} even")
 else:
      print(f"{number} odd")
 
-#  question4
+#   question4
 user_name="admin"
 password="1234"
 while True:
@@ -29,7 +29,7 @@ while True:
     else:
         print("your credentials are invalid try again")
 
-#  question5
+#   question5
 for i in range(10,0,-1):
     print(i)
     if i==5:
@@ -43,20 +43,20 @@ for food in foods:
         unique_food.append(food)
 print(unique_food)
 
-# question7
+#  question7
 numbers=[1,2,3,4,5]
 squared_number=[]
 for n in numbers:
      squared_number.append(n**2)
 print(squared_number)
 
-# question8
+#  question8
 students={"name":"alex","age":20,"grade":"A"}
 students.update({"grade":"A+"})
 students.update({"city":"newyork"})
 print(students)
 
-# question9
+#  question9
 capitals={"india":"delhi","USA":"washington","japan":"tokyo"}
 user_country=input("enter a country name ")
 if user_country in capitals:
@@ -64,13 +64,13 @@ if user_country in capitals:
 else:
      print("not found")
 
-#question10
+# question10
 animals={"wild animal":"tiger","pet animal":"cat","venomous animal":"inland taipan"}
 print(animals.keys())
 print(animals.values())
 print(animals.items())
 
-# question11
+#  question11
 sentence=input("enter any sentence you like")
 s=sentence.split()
 sd={}
@@ -81,7 +81,7 @@ for word in s:
         sd[word]=sd[word]+1
 print(sd)
 
-#  question 12
+#   question 12
 numbers=[4,1,8,3]
 second_largest=0
 largest=0
@@ -93,7 +93,7 @@ for n in numbers:
         second_largest=n
 print(second_largest)
 
- #question 13
+#  question 13
 original_list=[1,2,3,4,5,6,7,8]
 even_list=[]
 for num in original_list:
@@ -101,7 +101,7 @@ for num in original_list:
         even_list.append(num)
 print(even_list)
 
-#question 14
+# question 14
 number=[42,56,89,5,23,10]
 smallest_number=0
 largest=0
@@ -113,7 +113,7 @@ for n in number:
          smallest_number=n
 print(smallest_number)
 
-#  question 15
+# question 15
 fruits=["apple","banana","apple","orange","banana","grape"]
 new_list=[]
 for fruit in fruits:
@@ -121,7 +121,7 @@ for fruit in fruits:
         new_list.append(fruit)
 print(new_list)
 
- #question 16
+#  question 16
 str1=input("enter a string")
 str2=input("enter another string")
 str3=input("enter the substring")
@@ -169,7 +169,7 @@ else:
    print("invalid mobile number")
 
 
-#question 18
+# question 18
 def summarize_scores(subject_name,passing_thereshold=50,*indiviual_score,**bonus_penalty_points):
     index=0
     scores=list(indiviual_score)
@@ -187,6 +187,23 @@ def summarize_scores(subject_name,passing_thereshold=50,*indiviual_score,**bonus
     summary={"subject":subject_name,"passing_count":passing_count,"class_average":average}
     return summary
 print(summarize_scores("physics",50,12,33,41,34,index_0=2,index_3=1))
+# the custom data filter
+def filter_scores(*student_score,**optional_filters):
+    new_score=list(student_score)
+    min_limit=optional_filters.get("min_limit")
+    max_limit=optional_filters.get("max_limit")
+    min_filter=[]
+    max_filter=[]
+    for score in new_score:
+        if min_limit is not None and score<min_limit:
+           min_filter.append(score)
+        if max_limit is not None and score>max_limit:
+                    max_filter.append(score)
+    return min_filter,max_filter
+print(filter_scores(45,66,78,23,89,115,400,405,max_limit=345,min_limit=90))
+
+
+
 
 
 
