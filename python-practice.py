@@ -41,7 +41,7 @@ unique_food=[]
 for food in foods:
     if food not in unique_food:
         unique_food.append(food)
-print(unique_food)
+        print(unique_food)
 
 #  question7
 numbers=[1,2,3,4,5]
@@ -131,7 +131,7 @@ if str3 in result:
 else:
     print("substring not found")
 
-#  question 17
+# #  question 17
 list1=[]
 list2=[]
 even=[]
@@ -201,6 +201,30 @@ def filter_scores(*student_score,**optional_filters):
                     max_filter.append(score)
     return min_filter,max_filter
 print(filter_scores(45,66,78,23,89,115,400,405,max_limit=345,min_limit=90))
+# iterables
+number=[1,2,3]
+digit=(5,6,7)
+sample={"a":1,"b":2,"c":3}
+sets={1,2,3}
+for num in number:
+    print(num,end=" ")
+for digi in digit:
+    print(digi,end="-")
+for key,value in sample.items():             #if only want key can use keys() meathod or for both can use items() meathod
+    print(f"{key}={value}")
+for value in sample.values():
+    print(value)
+# for s in reversed(sets):  #shows error message cause set can't be reversed
+    # print(s)
+for s in sets:
+    print(s)
+# membership operator
+letter=input("enter the letter")
+substing=input("enter the substring")
+if substing in letter:
+    print("substring found")
+else:
+    print("substring not found")
 
 
 
