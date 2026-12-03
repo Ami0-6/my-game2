@@ -225,6 +225,31 @@ if substing in letter:
     print("substring found")
 else:
     print("substring not found")
+# list comperhensions 
+doubles=[]
+for x in doubles:
+    doubles.append(x*2)
+print(doubles)
+#list=[expression for value in iterable if condition]
+print(doubles:=[x*2 for x in range(1,21)])                       # walrus operator assings and returs and the same time could avoid repetation of lines
+print(triples:=[y*3 for y in range(1,11) if y>=3])
+fruits=["apple","orange","banana","kiwi"]
+fruits=[fruit.upper() for fruit in fruits]        #reassinging with uppercase letters
+print(fruits)
+fruits=[fruit.upper() for fruit in ["apple","banana","orange","kiwi"]]
+print(fruits)
+fruits_chara=[fruit[0] for fruit in fruits]
+print(fruits_chara)
+numbers=[1,-3,-5,6,3,-2]
+positive_number=[num for num in numbers if num>=0]
+negative_number=[num for num in numbers if num<0]
+even_number=[num for num in numbers if num%2==0]
+odd_number=[num for num in numbers if num%2!=0]
+print(positive_number,negative_number,even_number,odd_number)
+strings=["singapore","korea","dubai","nyc","og"]
+formatted_strings=[string.upper()[::-1] for string in strings if len(string)>3]
+print(formatted_strings)
+
 
 
 
